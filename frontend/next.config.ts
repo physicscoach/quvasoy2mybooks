@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Optimallashtirilgan muqova brauzerda 1 kun keshda (faqat muvaffaqiyatli javob; xato keshlanmaydi)
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: "http",

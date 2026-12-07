@@ -20,9 +20,12 @@
 		-Server
 	}
 
-	# Fon rasmlari, ukki va Next optimallashtirgan rasmlar kamdan-kam o'zgaradi:
-	# brauzer 1 kun keshda saqlaydi (Next public/ uchun max-age=0 beradi — har safar qayta so'rardi)
-	@rasmlar path /rasm/* /_next/image* /pdfjs/*
+	# Fon rasmlari, ukki va pdf.js kamdan-kam o'zgaradi: brauzer 1 kun keshda saqlaydi
+	# (Next public/ uchun max-age=0 beradi — har safar qayta so'rardi).
+	# /_next/image bu yerda YO'Q: Caddy sarlavhani xato (400) javobga ham qo'yardi va brauzer
+	# bo'sh muqovani 1 kun eslab qolardi. Uning keshini Next o'zi beradi (images.minimumCacheTTL),
+	# faqat muvaffaqiyatli javobga.
+	@rasmlar path /rasm/* /pdfjs/*
 	header @rasmlar {
 		defer
 		Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
